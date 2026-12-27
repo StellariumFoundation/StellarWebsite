@@ -1,4 +1,4 @@
-const CACHE = 'stellarium-v4';
+const CACHE = 'stellarium-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   '/index.css',
   '/icon.png',
   '/manifest.webmanifest',
+  '/gallery.json',
   '/icons/icon-48.png',
   '/icons/icon-72.png',
   '/icons/icon-96.png',

@@ -39,7 +39,7 @@ src/
   App.svelte           — SPA shell with bottom navbar, hash-free routing via pushState
   lib/OpusStream.ts    — Native MediaRecorder-based webm/opus capture + playback (singleton reused across PTT presses); libopus-wasm is declared but unused
   utils/callClient.ts  — HTTP chunked streaming client (GET/POST/DELETE /caller), framed-binary parser, call state machine
-  screens/             — 8 screen components (Home, Library, Quiz, Media, Download, Sponsor, Contact, Privacy)
+  screens/             — 9 screen components (Home, Library, Quiz, Media, Gallery, Download, Sponsor, Contact, Privacy)
   components/          — AudioControl.svelte, BottomSheet.svelte
   index.css            — TailwindCSS 4 directives + :root dark theme + font-face
 ```

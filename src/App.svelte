@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { Home, Book, PlayCircle, FileQuestion, CircleDollarSign, Mail, WifiOff } from '@lucide/svelte';
+  import { Home, Book, PlayCircle, Images, FileQuestion, CircleDollarSign, Mail, WifiOff } from '@lucide/svelte';
   import HomeScreen from './screens/HomeScreen.svelte';
   import LibraryScreen from './screens/LibraryScreen.svelte';
   import MediaScreen from './screens/MediaScreen.svelte';
+  import GalleryScreen from './screens/GalleryScreen.svelte';
   import QuizScreen from './screens/QuizScreen.svelte';
   import SponsorScreen from './screens/SponsorScreen.svelte';
   import ContactScreen from './screens/ContactScreen.svelte';
@@ -45,7 +46,7 @@
 
   function isKnownRoute(path: string): boolean {
     if (path === '/' || path === '') return true;
-    const knownPaths = ['/library', '/media', '/quiz', '/sponsor', '/contact', '/privacy'];
+    const knownPaths = ['/library', '/media', '/gallery', '/quiz', '/sponsor', '/contact', '/privacy'];
     return knownPaths.some(p => path.startsWith(p));
   }
 
@@ -99,6 +100,7 @@
     { path: '/', icon: Home, label: 'Home' },
     { path: '/library', icon: Book, label: 'Library' },
     { path: '/media', icon: PlayCircle, label: 'Media' },
+    { path: '/gallery', icon: Images, label: 'Gallery' },
     { path: '/quiz', icon: FileQuestion, label: 'Quiz' },
     { path: '/sponsor', icon: CircleDollarSign, label: 'Sponsor' },
     { path: '/contact', icon: Mail, label: 'Contact' },
@@ -115,6 +117,7 @@
     <div class={matchRoute('/') && location === '/' ? 'h-full' : 'hidden'}><HomeScreen /></div>
     <div class={matchRoute('/library') ? 'h-full' : 'hidden'}><LibraryScreen bookTitle={bookFromPath()} /></div>
     <div class={matchRoute('/media') ? 'h-full' : 'hidden'}><MediaScreen /></div>
+    <div class={matchRoute('/gallery') ? 'h-full' : 'hidden'}><GalleryScreen /></div>
     <div class={matchRoute('/quiz') ? 'h-full' : 'hidden'}><QuizScreen /></div>
     <div class={matchRoute('/sponsor') ? 'h-full' : 'hidden'}><SponsorScreen onContact={() => navigate('/contact')} /></div>
     <div class={matchRoute('/contact') ? 'h-full' : 'hidden'}><ContactScreen /></div>
@@ -124,11 +127,11 @@
   <AudioControl />
 
   <div class="bg-black/70 backdrop-blur-md border-t border-white/5 safe-bottom z-50">
-    <div class="flex justify-center items-center h-16 md:h-20 lg:h-24 px-2 gap-1 sm:gap-2 md:gap-4 lg:gap-8 max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto">
+    <div class="flex justify-center items-center h-16 md:h-20 lg:h-24 px-2 gap-0.5 sm:gap-2 md:gap-4 lg:gap-8 max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto">
       {#each tabs as { path, icon: Icon, label }}
         <button
           onclick={() => navigate(path)}
-          class="flex flex-col items-center justify-center w-12 sm:w-14 md:w-16 lg:w-20 h-full space-y-1 transition-colors relative {matchRoute(path) ? 'text-[var(--color-tertiary)]' : 'text-gray-400 hover:text-white'}"
+          class="flex flex-col items-center justify-center w-10 sm:w-14 md:w-16 lg:w-20 h-full space-y-1 transition-colors relative {matchRoute(path) ? 'text-[var(--color-tertiary)]' : 'text-gray-400 hover:text-white'}"
         >
           <div class="relative p-1 md:p-2 lg:p-3 rounded-full z-10">
             {#if matchRoute(path)}

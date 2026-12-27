@@ -89,6 +89,21 @@ async function performBuild(isProduction: boolean) {
   }
 
   try {
+    // Build the gallery manifest from the top-level images in public/images
+    // (subdirectories such as public/images/original are excluded).
+    const galleryDir = './public/images';
+    const galleryImages: string[] = fs.existsSync(galleryDir)
+      ? fs.readdirSync(galleryDir, { withFileTypes: true })
+          .filter((entry: any) => entry.isFile() && /\.(png|jpe?g|webp|gif|avif)$/i.test(entry.name))
+          .map((entry: any) => `/images/${entry.name}`)
+          .sort((a: string, b: string) => a.localeCompare(b))
+      : [];
+    await Bun.write('./dist/gallery.json', JSON.stringify(galleryImages));
+  } catch (err) {
+    console.warn('[Bun Build] Writing gallery manifest warning:', err);
+  }
+
+  try {
     // SPA fallback for static hosts without rewrites: serve the full app shell
     // for any unknown path (GitHub Pages, Nginx, etc.) so deep links like
     // /privacy render via the client-side router instead of 404ing.
